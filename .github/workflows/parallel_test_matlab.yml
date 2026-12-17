@@ -76,7 +76,7 @@ jobs:
         cache: true
         products: Optimization_Toolbox Parallel_Computing_Toolbox
     - name: Conduct the test
-      uses: matlab-actions/run-command@v2.2.1
+      uses: matlab-actions/run-command@v3.4.0
       with:
         command: "ver;\nroot_dir = pwd();\ncd(fullfile(root_dir, 'matlab/tests'));\noptions = struct();\nif ~isempty('${{ inputs.random-seed }}')\n    options.seed = str2num('${{ inputs.random-seed }}');\nend\nif ~isempty('${{ inputs.dimension }}')\n    options.n = str2num('${{ inputs.dimension }}');\nend\nif ~isempty('${{ inputs.np }}')\n    options.np = str2num('${{ inputs.np }}');\nend\noptions\n\n% Conduct the test multiple times. Some errors may not occur during the first test.\ntry\n  parallel('${{ matrix.solver }}', options);\n  options.compile = false;\n  parallel('${{ matrix.solver }}', options);\n  parallel('${{ matrix.solver }}', options);\ncatch exception\n  % Copy the crash dump files to root_dir if exceptions occur.\n  copy_crash_dump_files(root_dir, true)\n  dir(root_dir)\n  rethrow(exception);\nend\n"
     - name: Store artifacts

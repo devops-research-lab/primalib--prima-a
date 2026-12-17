@@ -81,7 +81,7 @@ jobs:
         cache: true
         products: Optimization_Toolbox Parallel_Computing_Toolbox
     - name: Conduct the test
-      uses: matlab-actions/run-command@v2.2.1
+      uses: matlab-actions/run-command@v3.4.0
       with:
         command: "ver;\nroot_dir = pwd();\n\ncd(fullfile(root_dir, 'matcutest')); install(); which macup\n\ncd(fullfile(root_dir, 'matlab/tests'));\noptions = struct(); options.nr = 2;  % 2 random runs for each problem, as quadruple is slow\n\noptions.blacklist = {'OET7', 'TENBARS1'};\n\nif strcmp('${{ matrix.solver }}', 'cobylal')\n    prof('cobyla', '${{ matrix.dim }}', 'l', '${{ matrix.competitor }}', options);\nelseif strcmp('${{ matrix.solver }}', 'cobylan')\n    prof('cobyla', '${{ matrix.dim }}', 'n', '${{ matrix.competitor }}', options);\nelseif  strcmp('${{ matrix.solver }}', 'lincoa')\n    prof('${{ matrix.solver }}', '${{ matrix.dim }}', 'l', '${{ matrix.competitor }}', options);\nelseif  strcmp('${{ matrix.solver }}', 'bobyqa')\n    prof('${{ matrix.solver }}', '${{ matrix.dim }}', 'b', '${{ matrix.competitor }}', options);\nelse\n    prof('${{ matrix.solver }}', '${{ matrix.dim }}', '${{ matrix.competitor }}', options);\nend\n\n\n% Move the files to prepare for uploading artifacts\n\nsolver = '${{ env.SOLNAME }}';\nmovefile(fullfile(cd(), 'testdata', '*summary*.pdf'), ['/tmp/', solver, '_profile_prima/']);\nmovefile(fullfile(cd(), 'testdata', '*.txt'), ['/tmp/', solver, '_profile_prima/']);\n"
     - name: List problems that started but did not end

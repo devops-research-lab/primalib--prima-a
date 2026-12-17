@@ -97,7 +97,7 @@ jobs:
         cache: true
         products: Parallel_Computing_Toolbox
     - name: Conduct the test
-      uses: matlab-actions/run-command@v2.2.1
+      uses: matlab-actions/run-command@v3.4.0
       with:
         command: "ver;\nroot_dir = pwd();\n\ncd(fullfile(root_dir, 'matcutest')); install(); which macup\n\ncd(fullfile(root_dir, '.development/archiva/${{ matrix.version }}/matlab/tests'));\ntz = 'Asia/Shanghai';\ndt = datetime('now', 'TimeZone', tz);\nDayMonth = day(dt);\noptions = struct();\noptions.verbose = true;\nif ~isempty('${{ inputs.random-seed }}')\n    options.seed = str2num('${{ inputs.random-seed }}');\nelse\n    options.seed = 100*mod(year(dt), 100) + week(dt);\nend\noptions.nr = 1; % Since the code will not change along the time, big nr is not needed.\noptions.no_classical = true;  % Starting from 20230212, we do not verify the classical version for the archiva.\noptions\nverify('${{ matrix.solver }}', '${{ matrix.dim }}', 'seq', options);  % Zaikun 20230328: Conduct the verification sequentially to avoid the debugging pain.\ndelete([upper('${{ matrix.solver }}'), '_output.txt']);\ndelete('fort.6');\ncd(root_dir); setup clean; setup uninstall;\n"
   check_success_timeout:
