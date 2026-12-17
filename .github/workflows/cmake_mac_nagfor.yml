@@ -15,14 +15,14 @@ jobs:
         - clang
     steps:
     - name: Clone Repository (Latest)
-      uses: actions/checkout@v5.0.0
+      uses: actions/checkout@v7.0.1
       if: github.event.inputs.git-ref == ''
       with:
         submodules: recursive
         fetch-depth: 0
         fetch-tags: true
     - name: Clone Repository (Custom Ref)
-      uses: actions/checkout@v5.0.0
+      uses: actions/checkout@v7.0.1
       if: github.event.inputs.git-ref != ''
       with:
         ref: ${{ github.event.inputs.git-ref }}
@@ -46,7 +46,7 @@ jobs:
     needs: cmake
     steps:
     - name: Clone the GitHub actions scripts
-      uses: actions/checkout@v5.0.0
+      uses: actions/checkout@v7.0.1
       with:
         repository: equipez/github_actions_scripts
         ssh-key: ${{ secrets.SSH_PRIVATE_KEY_ACT }}

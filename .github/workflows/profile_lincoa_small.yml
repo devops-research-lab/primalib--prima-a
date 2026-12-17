@@ -40,14 +40,14 @@ jobs:
         docker-images: true
         swap-storage: false
     - name: Clone Repository (Latest)
-      uses: actions/checkout@v5.0.0
+      uses: actions/checkout@v7.0.1
       if: github.event.inputs.git-ref == ''
       with:
         fetch-depth: 2
         ssh-key: ${{ secrets.SSH_PRIVATE_KEY_ACT }}
         submodules: recursive
     - name: Clone Repository (Custom Ref)
-      uses: actions/checkout@v5.0.0
+      uses: actions/checkout@v7.0.1
       if: github.event.inputs.git-ref != ''
       with:
         fetch-depth: 2
@@ -60,7 +60,7 @@ jobs:
     - name: Miscellaneous setup
       run: bash .github/scripts/misc_setup
     - name: Clone MatCUTEst
-      uses: actions/checkout@v5.0.0
+      uses: actions/checkout@v7.0.1
       with:
         ssh-key: ${{ secrets.SSH_PRIVATE_KEY_ACT }}
         repository: matcutest/matcutest_compiled
