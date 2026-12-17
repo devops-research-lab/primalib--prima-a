@@ -17,12 +17,12 @@ jobs:
       if: startsWith(matrix.os, 'windows')
       run: git config --global http.postBuffer 1048576000 && git config --global core.compression 0
     - name: Clone Repository (Latest)
-      uses: actions/checkout@v5.0.0
+      uses: actions/checkout@v7.0.1
       if: github.event.inputs.git-ref == ''
       with:
         submodules: recursive
     - name: Clone Repository (Custom Ref)
-      uses: actions/checkout@v5.0.0
+      uses: actions/checkout@v7.0.1
       if: github.event.inputs.git-ref != ''
       with:
         ref: ${{ github.event.inputs.git-ref }}
