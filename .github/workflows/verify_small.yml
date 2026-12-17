@@ -85,7 +85,7 @@ jobs:
 
         '
     - name: Conduct the test
-      uses: matlab-actions/run-command@v2.2.1
+      uses: matlab-actions/run-command@v3.4.0
       with:
         command: "ver;\nroot_dir = pwd();\n\ncd(fullfile(root_dir, 'matcutest')); install(); which macup\n\ncd(fullfile(root_dir, 'matlab/tests'));\noptions = struct();\noptions.verbose = true;\nif ~isempty('${{ inputs.random-seed }}')\n    options.seed = str2num('${{ inputs.random-seed }}');\nelse\n    copyfile('private/year_week.m', cd());\n    options.seed = year_week('Asia/Shanghai');\nend\noptions.nr = 6;\noptions\nverify('${{ matrix.solver }}', '${{ matrix.dim }}', options);\ncd(root_dir); setup path; setup clean; setup uninstall  % Test that `setup` works properly.\n"
     - name: List problems that started but did not end

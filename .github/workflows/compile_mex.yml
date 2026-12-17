@@ -107,7 +107,7 @@ jobs:
         release: ${{ matrix.matlab }}
         cache: true
     - name: Compile the MEX functions
-      uses: matlab-actions/run-command@v2.2.1
+      uses: matlab-actions/run-command@v3.4.0
       with:
         startup-options: -nojvm -noopengl -logfile matlab/interfaces/private/build.log
         command: 'ver;
